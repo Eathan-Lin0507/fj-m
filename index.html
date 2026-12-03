@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fashion Jewelry — Product Manual &amp; Safety Guide</title>
+  <style>
+    :root {
+      --bg: #faf9f7;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #57606a;
+      --border: #e6e2dc;
+      --accent: #8a6d4b;
+      --accent-soft: #f5efe6;
+      --warn-bg: #fff8f6;
+      --warn-border: #f3d0c8;
+      --warn-text: #9a2c1c;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 24px 16px 20px;
+      margin-bottom: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .card.warning-card {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .warning-card h2 {
+      color: var(--warn-text);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .info-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .info-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    p {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14px;
+    }
+
+    ul.clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .warning-card ul.clean-list li::before {
+      background: var(--warn-text);
+    }
+
+    .key-label {
+      font-weight: 600;
+    }
+
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--warn-border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--warn-text);
+    }
+
+    .lang-btn.active {
+      background: var(--warn-text);
+      border-color: var(--warn-text);
+      color: #ffffff;
+    }
+
+    .lang-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lang-block {
+      background: #ffffff;
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .lang-block.hidden {
+      display: none;
+    }
+
+    .lang-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #f6e4e0;
+    }
+
+    .lang-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--warn-text);
+    }
+
+    .detected-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--warn-text);
+      background: #fdeae6;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .lang-bar {
+        display: none;
+      }
+      .lang-block.hidden {
+        display: block;
+      }
+      .card, header {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="badge">Product User Manual</div>
+      <h1>Fashion Jewelry</h1>
+      <p class="subtitle">Product Information, Usage, Care &amp; Multilingual Safety Warnings</p>
+    </header>
+
+    <section class="card" aria-labelledby="sec-product">
+      <h2 id="sec-product">Product Information</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Product Name</span>
+          <span class="info-value">Fashion Jewelry</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Main Materials</span>
+          <span class="info-value">Copper Alloy</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Package Contents</span>
+          <span class="info-value">Jewelry</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Country of Origin</span>
+          <span class="info-value">China</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="sec-warranty">
+      <h2 id="sec-warranty">Warranty Information</h2>
+      <p>3 months from the purchase date, covering defects in materials and workmanship. Normal wear and tear, accidental damage, and damage caused by misuse or improper care are not covered. Retain proof of purchase when requesting warranty service. Your statutory rights are unaffected.</p>
+    </section>
+
+    <section class="card" aria-labelledby="sec-usage">
+      <h2 id="sec-usage">Instructions for Use</h2>
+      <ul class="clean-list">
+        <li>Intended for decorative wear by adults.</li>
+        <li><span class="key-label">Intended user age group:</span> 18+</li>
+        <li><span class="key-label">Assembly instructions:</span> No assembly is required.</li>
+        <li><span class="key-label">How to wear safely:</span> Choose a suitable size and wear the jewelry gently onto your finger, ear or neck. It should fit comfortably and be removable without force. Do not force jewelry that feels too tight.</li>
+      </ul>
+    </section>
+
+    <section class="card warning-card" aria-labelledby="sec-safety">
+      <h2 id="sec-safety">Safety Warnings (11 Languages)</h2>
+      <div class="lang-bar" role="tablist" aria-label="Filter safety warnings by language">
+        <button type="button" class="lang-btn active" data-filter="all">All (11)</button>
+        <button type="button" class="lang-btn" data-filter="en">EN</button>
+        <button type="button" class="lang-btn" data-filter="de">DE</button>
+        <button type="button" class="lang-btn" data-filter="fr">FR</button>
+        <button type="button" class="lang-btn" data-filter="es">ES</button>
+        <button type="button" class="lang-btn" data-filter="it">IT</button>
+        <button type="button" class="lang-btn" data-filter="nl">NL</button>
+        <button type="button" class="lang-btn" data-filter="pl">PL</button>
+        <button type="button" class="lang-btn" data-filter="pt">PT</button>
+        <button type="button" class="lang-btn" data-filter="cs">CS</button>
+        <button type="button" class="lang-btn" data-filter="hu">HU</button>
+        <button type="button" class="lang-btn" data-filter="el">EL</button>
+      </div>
+
+      <div class="lang-list" id="lang-list">
+        <article class="lang-block" data-lang="en" lang="en">
+          <div class="lang-header"><span class="lang-title">English (EN)</span></div>
+          <ul class="clean-list">
+            <li>Keep away from young children.</li>
+            <li>Not suitable for children under 3 years.</li>
+            <li>The jewelry or detached small parts may cause choking if swallowed.</li>
+            <li>Stop wearing if skin irritation or discomfort occurs.</li>
+            <li>Stop use if the jewelry is damaged or a stone becomes loose.</li>
+          </ul>
+        </article>
+
+        <article class="lang-block" data-lang="pl" lang="pl">
+          <div class="lang-header"><span class="lang-title">Polski (PL)</span></div>
+          <ul class="clean-list">
+            <li>Trzymać poza zasięgiem małych dzieci.</li>
+            <li>Nieodpowiednie dla dzieci poniżej 3 lat.</li>
+            <li>Biżuteria lub odłączone małe części mogą stanowić ryzyko zadławienia, jeśli zostaną połknięte.</li>
+            <li>Przerwij stosowanie, jeśli wystąpi podrażnienie skóry lub dyskomfort.</li>
+            <li>Przestań używać biżuterii, jeśli jest uszkodzona lub kamień się poluzował.</li>
+          </ul>
+        </article>
+
+        <article class="lang-block" data-lang="nl" lang="nl">
+          <div class="lang-header"><span class="lang-title">Nederlands (NL)</span></div>
+          <ul class="clean-list">
+            <li>Uit de buurt houden van jonge kinderen.</li>
+            <li>Niet geschikt voor kinderen jonger dan 3 jaar.</li>
+            <li>Het sieraad of losse kleine onderdelen kunnen verstikkingsgevaar vormen als ze worden ingeslikt.</li>
+            <li>Stop met dragen als er huidirritatie of ongemak optreedt.</li>
+            <li>Stop met dragen als het sieraad beschadigd is of er een steentje losraakt.</li>
+          </ul>
+        </article>
+
+        <article class="lang-block" data-lang="cs" lang="cs">
+          <div class="lang-header"><span class="lang-title">Čeština (CS)</span></div>
+          <ul class="clean-list">
+            <li>Uchovávejte mimo dosah malých dětí.</li>
+            <li>Není vhodné pro děti mladší 3 let.</li>
+            <li>Šperky nebo oddělené malé části mohou způsobit udušení při spolknutí.</li>
+            <li>Přestaňte jej používat, pokud se objeví podráždění kůže nebo nepohodlí.</li>
+            <li>Přestaňte šperk nosit, pokud je poškozený nebo se kámen uvolní.</li>
+          </ul>
+        </article>
+
+        <article class="lang-block" data-lang="el" lang="el">
+          <div class="lang-header"><span class="lang-title">Ελληνικά (EL)</span></div>
+          <ul class="clean-list">
+            <li>Να φυλάσσεται μακριά από μικρά παιδιά.</li>
+            <li>Δεν είναι κατάλληλο για παιδιά κάτω των 3 ετών.</li>
+            <li>Τα κοσμήματα ή τα αποκομμένα μικρά μέρη μπορεί να προκαλέσουν πνιγμό αν καταποθούν.</li>
+            <li>Σταματήστε να το φοράτε αν εμφανιστεί ερεθισμός ή δυσφορία στο δέρμα.</li>
+            <li>Σταματήστε να το φοράτε αν το κόσμημα είναι κατεστραμμένο ή αν μια πέτρα χαλαρώσει.</li>
+          </ul>
+        </article>
+
+        <article class="lang-block" data-lang="pt" lang="pt">
+          <div class="lang-header"><span class="lang-title">Português (PT)</span></div>
+          <ul class="clean-list">
+            <li>Mantenha fora do alcance de crianças pequenas.</li>
+            <li>Não é adequado para crianças menores de 3 anos.</li>
+            <li>As joias ou pequenas peças soltas podem causar engasgo se forem engolidas.</li>
+            <li>Pare de usar se ocorrer irritação ou desconforto na pele.</li>
+            <li>Pare de usar se a joia estiver danificada ou se uma pedra se soltar.</li>
+          </ul>
+        </article>
+
+        <article class="lang-block" data-lang="hu" lang="hu">
+          <div class="lang-header"><span class="lang-title">Magyar (HU)</span></div>
+          <ul class="clean-list">
+            <li>Tartsa távol a kisgyermekektől.</li>
+            <li>3 éves kor alatti gyermekek számára nem alkalmas.</li>
+            <li>Az ékszerek vagy a leválasztható apró alkatrészek lenyelése fulladást okozhatnak.</li>
+            <li>Ha bőrirritációt vagy kellemetlenséget tapasztal, hagyja abba a viselést.</li>
+            <li>Ha az ékszer megsérül vagy egy köves rész kilazul, hagyja abba a használatát.</li>
+          </ul>
+        </article>
+
+        <article class="lang-block" data-lang="de" lang="de">
+          <div class="lang-header"><span class="lang-title">Deutsch (DE)</span></div>
+          <ul class="clean-list">
+            <li>Von kleinen Kindern fernhalten.</li>
+            <li>Nicht geeignet für Kinder unter 3 Jahren.</li>
+            <li>Schmuck oder lose kleine Teile können beim Verschlucken Erstickungsgefahr verursachen.</li>
+            <li>Wenn Hautirritation oder Unwohlsein auftritt, hören Sie auf, es zu tragen.</li>
+            <li>Wenn das Schmuckstück beschädigt ist oder ein Stein lose wird, hören Sie auf, es zu tragen.</li>
+          </ul>
+        </article>
+
+        <article class="lang-block" data-lang="es" lang="es">
+          <div class="lang-header"><span class="lang-title">Español (ES)</span></div>
+          <ul class="clean-list">
+            <li>Mantener fuera del alcance de los niños pequeños.</li>
+            <li>No es adecuado para niños menores de 3 años.</li>
+            <li>La joyería o las piezas pequeñas sueltas pueden causar asfixia si se tragan.</li>
+            <li>Deje de usarlo si ocurre irritación o malestar en la piel.</li>
+            <li>Deje de usar la joyería si está dañada o si una piedra se suelta.</li>
+          </ul>
+        </article>
+
+        <article class="lang-block" data-lang="fr" lang="fr">
+          <div class="lang-header"><span class="lang-title">Français (FR)</span></div>
+          <ul class="clean-list">
+            <li>Tenir hors de portée des jeunes enfants.</li>
+            <li>Ne convient pas aux enfants de moins de 3 ans.</li>
+            <li>Les bijoux ou les petites pièces détachées peuvent présenter un risque d’étouffement si elles sont avalées.</li>
+            <li>Arrêtez de le porter si vous ressentez une irritation cutanée ou un inconfort.</li>
+            <li>Arrêtez d’utiliser le bijou si celui-ci est endommagé ou si une pierre se détache.</li>
+          </ul>
+        </article>
+
+        <article class="lang-block" data-lang="it" lang="it">
+          <div class="lang-header"><span class="lang-title">Italiano (IT)</span></div>
+          <ul class="clean-list">
+            <li>Tenere lontano dai bambini piccoli.</li>
+            <li>Non adatto ai bambini sotto i 3 anni.</li>
+            <li>I gioielli o piccole parti staccate possono causare soffocamento se ingerite.</li>
+            <li>Interrompi l’uso se si verifica irritazione o fastidio della pelle.</li>
+            <li>Interrompi l’uso se il gioiello è danneggiato o se una gemma si allenta.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="sec-care">
+      <h2 id="sec-care">Care Instructions</h2>
+      <ul class="clean-list">
+        <li>Wipe with a soft cloth and dry thoroughly.</li>
+        <li>Store separately in a dry pouch or box.</li>
+        <li>Avoid chemicals, perfumes, detergents, and swimming pools.</li>
+        <li>Remove before sleeping or exercising.</li>
+        <li>Check stone settings regularly for looseness or damage.</li>
+      </ul>
+    </section>
+
+    <footer>
+      Please retain this manual for future reference.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const list = document.getElementById("lang-list");
+      const buttons = Array.from(document.querySelectorAll(".lang-btn"));
+      const blocks = Array.from(document.querySelectorAll(".lang-block"));
+
+      // Pin visitor's browser language to the top of the warning list if matched
+      const browserLang = (navigator.language || "").toLowerCase().split("-")[0];
+      if (browserLang && browserLang !== "en") {
+        const matched = blocks.find((b) => b.dataset.lang === browserLang);
+        if (matched) {
+          const header = matched.querySelector(".lang-header");
+          const tag = document.createElement("span");
+          tag.className = "detected-tag";
+          tag.textContent = "Detected";
+          header.appendChild(tag);
+          list.insertBefore(matched, list.firstChild);
+        }
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.filter;
+          buttons.forEach((b) => b.classList.toggle("active", b === btn));
+          blocks.forEach((block) => {
+            const visible = filter === "all" || block.dataset.lang === filter;
+            block.classList.toggle("hidden", !visible);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
